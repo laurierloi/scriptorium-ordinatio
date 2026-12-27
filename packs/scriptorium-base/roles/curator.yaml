@@ -1,0 +1,7 @@
+id: curator
+description: Reports broken links, old addresses, missing reviews and orphaned documents
+principal: "agent:curator"
+slice: everything
+schedule: "41 5 * * 1"
+max_proposals: 10
+max_failures: 3

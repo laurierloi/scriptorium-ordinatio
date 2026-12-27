@@ -1,0 +1,20 @@
+# The Scriptorium in which Ordinatio itself is designed, built and reviewed.
+[instance]
+id = "scriptorium-ordinatio"
+ordinatio_compat = ">=0.1, <0.2"
+
+# Copies in this repository, pinned in scriptorium.lock. After changing one, run
+#   ord pack update --config .
+[packs]
+base = { repo = "packs/scriptorium-base", tag = "v0.1.0", trust = "verified" }
+ordinatio = { repo = "packs/scriptorium-ordinatio", tag = "v0.1.0", trust = "org_internal" }
+
+[assets]
+passthrough_globs = ["assets/**", "*.png", "*.pdf"]
+
+[policy]
+proposal_globs = ["inbox/proposals/**", "dreams/**"]
+attest_globs = ["rules/**", "skills/**"]
+pack_updates_path = "inbox/proposals/pack-updates"
+schema_migrations_path = "inbox/proposals/schema-migrations"
+transfers_path = "inbox/transfers"

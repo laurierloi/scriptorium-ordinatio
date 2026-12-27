@@ -1,0 +1,7 @@
+name: team
+default_type: note
+default_visibility: shared
+# Which models may read the documents here. The agents of this instance run on a cloud
+# service, so with the usual `local_only` they would see nothing. Notes under `private/`,
+# what arrives in `inbox/mobile/` and copies of outside texts in `refs/` stay local.
+model_policy: approved_cloud

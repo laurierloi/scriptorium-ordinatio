@@ -1,0 +1,5 @@
+id: ord-verifier
+description: "For testing: specifications and stories, without the notes of builders"
+domains: [team]
+include: ["rules/**", "skills/**", "project/ordinatio/**", "inbox/proposals/**"]
+exclude: ["session/**"]

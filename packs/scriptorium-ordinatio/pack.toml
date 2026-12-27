@@ -1,0 +1,33 @@
+[pack]
+name = "scriptorium-ordinatio"
+description = "Rules and templates for building Ordinatio itself"
+
+[[path_rules]]
+glob = "project/*/adrs/**"
+type = "adr"
+tier = "working"
+visibility = "shared"
+
+[[path_rules]]
+glob = "project/*/audits/**"
+type = "audit"
+tier = "working"
+visibility = "shared"
+
+[[path_rules]]
+glob = "project/*/requirements/**"
+type = "requirement"
+tier = "working"
+visibility = "shared"
+
+[[path_rules]]
+glob = "project/*/specs/**"
+type = "spec"
+tier = "working"
+visibility = "shared"
+
+[[path_rules]]
+glob = "project/*/stories/**"
+type = "story"
+tier = "working"
+visibility = "shared"

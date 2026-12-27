@@ -1,0 +1,4 @@
+id: ord-specifier
+description: "For writing specifications and stories"
+domains: [team]
+include: ["rules/**", "skills/**", "project/ordinatio/**", "inbox/proposals/**", "session/**"]

@@ -1,0 +1,71 @@
+bundles:
+  maintainer: ["doc:read", "doc:read_raw", "doc:write_session", "doc:write_working", "doc:propose_canonical", "doc:promote_canonical", "doc:delete_soft", "doc:restore", "doc:change_visibility", "doc:export", "graph:read", "admin:slices"]
+  administrator: ["admin:iam", "admin:providers", "admin:audit", "doc:delete_hard"]
+  dreamer: ["dream:read_coextent", "dream:write_proposal", "graph:read"]
+  # Writes specs, stories, tests and reviews.
+  author: ["doc:read", "doc:write_session", "doc:write_working", "doc:propose_canonical", "graph:read"]
+  # Keeps notes and makes proposals, but cannot change a spec or a decision.
+  proposer: ["doc:read", "doc:write_session", "doc:propose_canonical", "graph:read"]
+# `model_policy_floor` says where an agent's model runs. These run on a cloud service. Write
+# `local_only` only for an agent whose model runs on your own computers: it can then read
+# documents that must not leave them.
+principals:
+  - id: "user:laurierloi"
+    kind: human
+    bundles: [maintainer, administrator, dreamer]
+    domains: ["*"]
+  - id: "agent:specifier"
+    kind: agent
+    bundles: [author]
+    roles: [specifier]
+    domains: [team]
+    model_policy_floor: approved_cloud
+  - id: "agent:builder"
+    kind: agent
+    bundles: [proposer]
+    roles: [builder]
+    domains: [team]
+    model_policy_floor: approved_cloud
+  - id: "agent:verifier"
+    kind: agent
+    bundles: [author]
+    roles: [verifier]
+    domains: [team]
+    model_policy_floor: approved_cloud
+  - id: "agent:auditor"
+    kind: agent
+    bundles: [author]
+    roles: [auditor]
+    domains: [team]
+    model_policy_floor: approved_cloud
+  - id: "agent:steward"
+    kind: agent
+    bundles: [author]
+    roles: [steward]
+    domains: [team]
+    model_policy_floor: approved_cloud
+  - id: "agent:dreamer"
+    kind: agent
+    bundles: [dreamer]
+    domains: [team]
+    model_policy_floor: approved_cloud
+  - id: "agent:curator"
+    kind: agent
+    bundles: [author]
+    domains: [team]
+    model_policy_floor: approved_cloud
+  - id: "agent:promoter"
+    kind: agent
+    bundles: [author]
+    domains: [team]
+    model_policy_floor: approved_cloud
+  - id: "agent:skill-smith"
+    kind: agent
+    bundles: [author]
+    domains: [team]
+    model_policy_floor: approved_cloud
+  - id: "agent:archivist"
+    kind: agent
+    bundles: [author]
+    domains: [team]
+    model_policy_floor: approved_cloud

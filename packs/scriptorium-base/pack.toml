@@ -1,0 +1,91 @@
+[pack]
+name = "scriptorium-base"
+description = "Folder rules, templates, starter skills and the default operational crew"
+
+[rdf.prefixes]
+scr = "https://ordinatio.local/ns/scr#"
+prov = "http://www.w3.org/ns/prov#"
+
+[rdf.predicates]
+link = "scr:references"
+refs = "scr:references"
+derived_from = "prov:wasDerivedFrom"
+superseded_by = "scr:supersededBy"
+
+[[path_rules]]
+glob = "rules/**"
+type = "rule"
+tier = "canonical"
+visibility = "shared"
+
+[[path_rules]]
+glob = "skills/**"
+type = "skill"
+tier = "canonical"
+visibility = "shared"
+
+[[path_rules]]
+glob = "memories/**"
+type = "memory"
+tier = "canonical"
+visibility = "shared"
+
+[[path_rules]]
+glob = "refs/**"
+type = "ref"
+tier = "working"
+source_trust = "untrusted_external"
+model_policy = "local_only"
+
+[[path_rules]]
+glob = "project/*/**"
+tier = "working"
+visibility = "shared"
+
+[[path_rules]]
+glob = "project/*/tasks/**"
+type = "task"
+tier = "working"
+visibility = "shared"
+
+[[path_rules]]
+glob = "project/*/reviews/**"
+type = "review"
+tier = "working"
+visibility = "shared"
+
+[[path_rules]]
+glob = "inbox/proposals/**"
+type = "proposal"
+tier = "working"
+visibility = "shared"
+
+[[path_rules]]
+glob = "inbox/mobile/**"
+tier = "session"
+visibility = "private"
+source_trust = "untrusted_external"
+model_policy = "local_only"
+ttl_days = 14
+
+[[path_rules]]
+glob = "dreams/**"
+type = "dream"
+tier = "working"
+visibility = "shared"
+
+[[path_rules]]
+glob = "session/**"
+tier = "session"
+visibility = "private"
+
+[[path_rules]]
+glob = "private/**"
+tier = "working"
+visibility = "private"
+model_policy = "local_only"
+
+[[path_rules]]
+glob = "assets/**"
+type = "asset"
+visibility = "shared"

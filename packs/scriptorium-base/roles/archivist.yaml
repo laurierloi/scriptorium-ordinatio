@@ -1,0 +1,7 @@
+id: archivist
+description: Turns lasting facts into proposed memories, with their sources
+principal: "agent:archivist"
+slice: everything
+schedule: "37 3 * * *"
+max_proposals: 10
+max_failures: 3

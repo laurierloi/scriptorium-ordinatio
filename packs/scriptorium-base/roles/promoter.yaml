@@ -1,0 +1,7 @@
+id: promoter
+description: Finds session notes worth keeping before they expire
+principal: "agent:promoter"
+slice: everything
+schedule: "23 6 * * *"
+max_proposals: 5
+max_failures: 3

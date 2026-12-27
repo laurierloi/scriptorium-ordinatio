@@ -1,0 +1,7 @@
+id: skill-smith
+description: Turns repeated work into proposed skills
+principal: "agent:skill-smith"
+slice: everything
+schedule: "11 4 * * 0"
+max_proposals: 3
+max_failures: 3
