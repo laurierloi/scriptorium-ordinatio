@@ -1,7 +1,7 @@
 ---
 _template:
   type: story
-  description: "A user story: one piece of work that a builder can finish and a verifier can check."
+  description: "A user story: one piece of work that can be finished and checked."
   default_domain_path: "project/ordinatio/stories/{{slug}}.md"
   checks:
     required_headings: ["## User story", "## Scope", "## Acceptance"]

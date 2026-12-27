@@ -1,5 +1,5 @@
 #!/bin/bash
-# Starts this Scriptorium in a throwaway folder and checks the limits of the five agents.
+# Starts this Scriptorium in a throwaway folder and checks the limits of the two agents.
 #   ./check.sh [<path of the ord program>]
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd); ord=${1:-ord}
@@ -19,29 +19,38 @@ done
 for f in specs/design-specification requirements/try-requirement stories/try-story; do
   [ -f "$t/s/files/team/project/ordinatio/$f.md" ] || bad "$f is missing"
 done
-for a in specifier builder verifier auditor steward; do
-  "$ord" mount "ord-$a" "$t/$a" --as "agent:$a" >/dev/null
-  [ -f "$t/$a/$rule" ] || bad "$a does not get the rules"
-  f="$t/$a/${spec#team/}"; [ -f "$f" ] || bad "$a does not get the specification"
-  if [ "$a" = builder ]; then grep -q "Builders do not edit" "$t/$a/$rule" || bad "builder misses its rule"
-  elif grep -q "Builders do not edit" "$t/$a/$rule"; then bad "$a sees the builder's rule"; fi
+"$ord" mount ord-work "$t/worker" --as agent:worker >/dev/null
+"$ord" mount ord-review "$t/reviewer" --as agent:reviewer >/dev/null
+for a in worker reviewer; do
+  for f in "$rule" rules/accepting-changes.md "${spec#team/}" skills/working-in-scriptorium/SKILL.md skills/writing-skills/SKILL.md; do
+    [ -f "$t/$a/$f" ] || bad "$a does not get $f"
+  done
+  # The link that Claude Code needs to find the skills must not end up in the instance.
+  mkdir "$t/$a/.claude"; ln -s ../skills "$t/$a/.claude/skills"
 done
-for a in specifier builder verifier auditor steward; do
-  mkdir -p "$t/$a/inbox/proposals"; f="$t/$a/inbox/proposals/idea-of-$a.md"
-  printf '# Idea\n\n## Proposal\n\n## Reason\n\n## Sources\n' > "$f"
+grep -q "Reviewers name" "$t/reviewer/$rule" || bad "the reviewer misses its rule"
+if grep -q "Reviewers name" "$t/worker/$rule"; then bad "the worker sees the reviewer's rule"; fi
+for a in worker reviewer; do
+  (cd "$t/$a" && "$ord" new proposal "Idea of $a" >/dev/null) || bad "$a cannot start a proposal"
+  f="$t/$a/inbox/proposals/idea-of-$a.md"
   "$ord" push "$t/$a" > "$t/out" 2>&1 || bad "$a cannot make a proposal: $(cat "$t/out")"
   [ -f "$f" ] || bad "the proposal vanished from the folder of $a"
 done
 edit() { chmod u+w "$2"; printf '\n%s was here.\n' "$1" >> "$2"; "$ord" push "$t/$1" > "$t/out" 2>&1; }
-refused() { grep -qi "$2" "$t/out" || bad "$1 was refused for another reason: $(cat "$t/out")"; }
-if edit builder "$t/builder/${spec#team/}"; then bad "the builder changed a specification"; fi
-refused "the specification" "read-only for you"
-edit specifier "$t/specifier/${spec#team/}" || bad "the specifier cannot edit a specification"
-if edit specifier "$t/specifier/$rule"; then bad "the specifier changed a rule"; fi
-refused "the rule" "read-only for you"
+for a in worker reviewer; do
+  for f in "$rule" skills/writing-skills/SKILL.md; do
+    if edit "$a" "$t/$a/$f"; then bad "$a changed $f"; fi
+    grep -qi "read-only for you" "$t/out" || bad "$f was refused for another reason: $(cat "$t/out")"
+    rm -f "$t/$a/$f"; "$ord" push "$t/$a" >/dev/null 2>&1 || true
+  done
+  if (cd "$t/$a" && "$ord" promote "$(sed -n 's/^uri: //p' "inbox/proposals/idea-of-$a.md")" --to canonical --type rule --path rules/idea.md --attest-trust) >/dev/null 2>&1; then
+    bad "$a accepted its own proposal"; fi
+done
+edit worker "$t/worker/${spec#team/}" || bad "the worker cannot edit a specification"
 "$ord" sync >/dev/null
-grep -q "specifier was here" "$t/s/files/$spec" || bad "the specifier's edit is missing"
-if grep -rq "builder was here" "$t/s/files"; then bad "the builder's edit got through"; fi
+grep -q "worker was here" "$t/s/files/$spec" || bad "the worker's edit is missing"
+if grep -rq "was here" "$t/s/files/team/rules" "$t/s/files/team/skills"; then bad "an edit of a rule or skill got through"; fi
+if [ -e "$t/s/files/team/.claude" ]; then bad "the link to the skills was stored"; fi
 # The agents run in the cloud, so whatever has to stay local never reaches them.
 if grep -q "model_policy_floor: local_only" "$here/identities/iam.yaml"; then bad "an agent claims to run locally"; fi
 mkdir -p "$t/s/files/team/refs"; echo "outside text" > "$t/s/files/team/refs/outside.md"
@@ -49,13 +58,13 @@ printf -- '---\nmodel_policy: local_only\n---\nlocal text\n' > "$t/s/files/team/
 "$ord" sync >/dev/null
 grep -q "model_policy: local_only" "$t/s/files/team/refs/outside.md" || bad "refs/ is open to cloud models"
 grep -q "model_policy: approved_cloud" "$t/s/files/$spec" || bad "a specification is closed to cloud models"
-for a in specifier builder verifier auditor steward; do
+for a in worker reviewer; do
   "$ord" push "$t/$a" >/dev/null 2>&1 || true
   if grep -rqE "outside text|local text" "$t/$a"; then bad "$a sees a document that must stay local"; fi
 done
-mkdir -p "$t/builder/session"; echo "trying a new index" > "$t/builder/session/idea.md"
-"$ord" push "$t/builder" >/dev/null 2>&1 || true; "$ord" sync >/dev/null
-grep -rq "trying a new index" "$t/s/files" || bad "the builder cannot keep notes"
-"$ord" push "$t/verifier" >/dev/null 2>&1 || true
-if grep -rq "trying a new index" "$t/verifier"; then bad "the verifier sees the builder's notes"; fi
-echo "All five agents start, and their limits hold."
+mkdir -p "$t/worker/session"; echo "trying a new index" > "$t/worker/session/idea.md"
+"$ord" push "$t/worker" >/dev/null 2>&1 || true; "$ord" sync >/dev/null
+grep -rq "trying a new index" "$t/s/files" || bad "the worker cannot keep notes"
+"$ord" push "$t/reviewer" >/dev/null 2>&1 || true
+if grep -rq "trying a new index" "$t/reviewer"; then bad "the reviewer sees the worker's notes"; fi
+echo "Both agents start, and their limits hold."

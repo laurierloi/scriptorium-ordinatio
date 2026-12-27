@@ -56,7 +56,7 @@ v0 provides **behavioral, data-model, and API contract parity** with v1+ via sha
 
 # **2\. Architectural Invariants (INV-01 – INV-11)**
 
-Enforced by `agent:steward` and agent:auditor on every pull request:
+Checked on every pull request by a reviewer who did not make the change:
 
 | ID | Invariant | Verification Method |
 | :---- | :---- | :---- |
@@ -64,7 +64,7 @@ Enforced by `agent:steward` and agent:auditor on every pull request:
 | INV-02 | **Pure Core & Parser:** `ordinatio-core` and `ordinatio-parser` perform zero network, disk, or database I/O. | `Cargo.toml` dependency audit (no `tokio`, `sqlx`, `reqwest`, `std::fs`). |
 | INV-03 | **Protocol-Agnostic Control Plane:** `ordinatio-server` and `ordinatio-engine` never expose or track POSIX inodes, file descriptors, or local paths outside domain-relative virtual paths. | API contract review (`ordinatio-protocol`). |
 | INV-04 | **External Gateway State:** All gateway sync metadata (`state.json`, blob cache) lives strictly outside `/workspace` (and `index.sqlite` lives strictly outside Drive/Dropbox synced folders in v0). | Integration test verifying clean `/workspace` tree and non-synced DB path check. |
-| INV-05 | **DB-Level IAM Isolation (v1+):** `scr_runtime` has `SELECT`\-only access to IAM/provider/group tables; only `scr_admin` can mutate IAM state. | SQL permission test \+ Auditor review of Postgres migrations. |
+| INV-05 | **DB-Level IAM Isolation (v1+):** `scr_runtime` has `SELECT`\-only access to IAM/provider/group tables; only `scr_admin` can mutate IAM state. | SQL permission test \+ independent review of Postgres migrations. |
 | INV-06 | **No Email Auto-Linking (v1+):** External IdP logins are keyed strictly on `(provider_id, external_sub)` (`sub`, `tid:oid`, or numeric GitHub `id`), never email. | Unit & security tests in `ordinatio-server/auth`. |
 | INV-07 | **Private & Scoped Space Wall:** `visibility = 'private'` docs are reachable exclusively by `owner_id` (and owner-delegated agents only when `owner_agents_allowed = true`); `visibility = 'scoped'` enforces `document_grants`; `no_dream = true` excludes even shared docs from `dream:read_coextent`; `model_policy` gates AI/cloud egress. Path uniqueness never leaks existence across owners. | App-layer policy tests (v0) \+ Postgres RLS integration test matrix (v1+). |
 | INV-08 | **Agent Least-Agency Ceiling:** Agents never hold `admin:*` or `doc:promote_canonical`; delegated runs enforce monotonic intersection across capabilities, domains, projects, `model_policy` floor, TTL, and `max_delegation_depth` (default `2`). | Policy unit tests \+ RLS enforcement tests \+ no `ord --local` god-mode bypass. |
@@ -894,9 +894,9 @@ External MCP gateways validate JWTs via `/.well-known/jwks.json`, filter `tools/
 
 ## **8.6 Governance Roles & Bootstrap Packs**
 
-* **Level 1 (`scriptorium-ordinatio` — Building Ordinatio):** `agent:specifier` (specs/stories), `agent:builder` (scoped crate/migration implementation; no write to specs/ADRs/verifier tests), `agent:verifier` (unit/integration/proptest/FS/concurrency tests; excluded from Builder's `session/`), `agent:auditor` (RLS, IAM, auth, secret scan, conditional safety, delegation, `upstream_acl`, JWT/MCP), `agent:steward` (crate DAG, INV-01–INV-11, `rdf_quads` parity, complexity creep). Only human Domain Maintainers promote ADRs or relax invariants.  
+* **Level 1 (`scriptorium-ordinatio` — Building Ordinatio):** agents choose how they work. Two identities keep making and reviewing apart: `agent:worker` (any work: specs, stories, code, tests) and `agent:reviewer` (excluded from `session/`, reviews what it did not make; also reviews security where access, auth, secrets, conditional text or delegation change). Every change leaves a stored record that links what asked for it, the commit and the checks. Only human Domain Maintainers merge, promote ADRs or relax invariants.  
 * **Level 2 (`scriptorium-base` — Default Operational Crew):** `agent:dreamer` (nightly/weekly co-extent synthesis → `dreams/`), `agent:curator` (hygiene reports, broken links, `uri_aliases`, tombstones, orphan nodes, `PathTypeMismatch`, rot/staleness), `agent:promoter` (pre-reaper 48h scan → `inbox/proposals/`), `agent:skill-smith` (recurring workflows → `skills/` proposals), `agent:archivist` (durable facts → atomic `memory` proposals with `prov:wasDerivedFrom`).  
-* **Built-In Starter Skills (`seed/skills/`, mounted `0444`):** `how-to-navigate-scriptorium.md`, `how-to-use-templates.md`, `how-to-propose-knowledge.md`, `how-to-cite-external-truth.md`.
+* **Built-In Starter Skills (`seed/skills/<name>/SKILL.md`, mounted `0444`):** `working-in-scriptorium`, `writing-skills`. A skill ships only if agents do better with it than without it.
 
 # **9\. Complete `ord` CLI Surface & Exit Codes**
 
@@ -976,5 +976,5 @@ All commands support deterministic `--json` output, `--ctx=<instance>`, and dele
 9. **Batch 4 — M2 / M3 Team Server, Security & Scale (`migrations/postgres/`, `PostgresStore` \+ `AmazonS3` \+ GC/DEK, `ordinatio-server`, `HttpControlPlaneClient`, `ord migrate`, `ord fsck`, `ord transfer`):** Multi-IdP, groups/roles, JWKS, `token_epoch`, `ext_authz`, RLS \+ PgBouncer (T4-08), `data_audit_log`, `policy_refresh` SSE kill, `refs/` `upstream_acl`, `external_bindings`/`external_exports` (T3-04), `cron_leases`/`runs` (T3-05), cloud slice runner & bridge (FR-25), lazy binary stubs (T3-01), backup runbook (T4-07).  
    1. *Exit gate:* `store_contract` \+ `control_plane_contract` pass on Postgres/S3; RLS matrix proves INV-05–INV-09; `ord migrate` preserves DAGs, aliases, tombstones, `origin_pack`, `prov:wasDerivedFrom`; ephemeral cloud container slice test with `workload_jwt` passes.  
 10. **Batch 5 — M4 Packs, Hygiene & Dogfooding:** `ord apply`/`pack update`/`pack export` with SHA pinning, hook allowlist, and pack removal semantics (T2-07), `scriptorium-base` \+ `scriptorium-ordinatio` \+ sample Blackboard/Zettelkasten pack, canonical rot \+ `proposal_feedback` (T3-06), `ord migrate-docs` (T3-07), `ord digest` (T4-06).  
-    1. *Exit gate:* Fast-forward vs. `pack-updates/` conflict tests pass; external SHACL/reasoner hook check over exported `trama.jsonl`; Steward & Auditor review of INV-01–INV-11.  
+    1. *Exit gate:* Fast-forward vs. `pack-updates/` conflict tests pass; external SHACL/reasoner hook check over exported `trama.jsonl`; independent review of INV-01–INV-11.  
 11. **v2+ (Deferred):** `ordinatio-driver-9p`, optional `ord mcp` adapter over `ordinatio-protocol` DTOs, remote mobile approval client connector.

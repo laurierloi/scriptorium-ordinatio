@@ -1,4 +1,4 @@
-id: ord-specifier
-description: "For writing specifications and stories"
+id: ord-work
+description: "For any work on Ordinatio: rules, skills, project documents and your own notes"
 domains: [team]
 include: ["rules/**", "skills/**", "project/ordinatio/**", "inbox/proposals/**", "session/**"]

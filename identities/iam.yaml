@@ -14,34 +14,15 @@ principals:
     kind: human
     bundles: [maintainer, administrator, dreamer]
     domains: ["*"]
-  - id: "agent:specifier"
+  - id: "agent:worker"
     kind: agent
     bundles: [author]
-    roles: [specifier]
     domains: [team]
     model_policy_floor: approved_cloud
-  - id: "agent:builder"
-    kind: agent
-    bundles: [proposer]
-    roles: [builder]
-    domains: [team]
-    model_policy_floor: approved_cloud
-  - id: "agent:verifier"
+  - id: "agent:reviewer"
     kind: agent
     bundles: [author]
-    roles: [verifier]
-    domains: [team]
-    model_policy_floor: approved_cloud
-  - id: "agent:auditor"
-    kind: agent
-    bundles: [author]
-    roles: [auditor]
-    domains: [team]
-    model_policy_floor: approved_cloud
-  - id: "agent:steward"
-    kind: agent
-    bundles: [author]
-    roles: [steward]
+    roles: [reviewer]
     domains: [team]
     model_policy_floor: approved_cloud
   - id: "agent:dreamer"

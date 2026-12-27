@@ -1,17 +1,17 @@
 # scriptorium-ordinatio
 
 The Scriptorium in which [Ordinatio](https://github.com/laurierloi/ordinatio) itself is designed, built and
-reviewed: its rules, templates, and five agents with separate duties.
+reviewed: its rules, templates and skills, and two agents.
 
 | Agent | Does | Cannot |
 | --- | --- | --- |
-| `agent:specifier` | Writes requirements, specifications and user stories | Change rules or approve anything |
-| `agent:builder` | Implements one story, keeps notes, makes proposals | Change a specification, story or decision |
-| `agent:verifier` | Tests stories | See the builder's notes |
-| `agent:auditor` | Reviews access, sign-in, secrets and delegation | See session notes |
-| `agent:steward` | Reviews the architecture against the invariants | See session notes |
+| `agent:worker` | Any work, in any order: requirements, specifications, stories, code, tests | Change rules or skills, or promote anything |
+| `agent:reviewer` | Reviews what someone else made | See session notes, change rules or skills, or promote anything |
 
-Only a person promotes a decision or relaxes an invariant.
+How an agent works is up to the agent. Three things are fixed, in
+[accepting-changes.md](packs/scriptorium-ordinatio/seed/team/rules/accepting-changes.md): every change can be
+traced, someone else reviews it, and a person accepts it. Each document names its author in `owner`, so
+you can see that a review came from the reviewer.
 
 > **Early software.** The [Ordinatio README](https://github.com/laurierloi/ordinatio#readme) lists what is
 > not tested yet.
@@ -32,9 +32,23 @@ Write a requirement or a user story:
 
 Give an agent its folder:
 
-    ord mount ord-builder /tmp/builder --as agent:builder
+    ord mount ord-work /tmp/work --as agent:worker
+    ord mount ord-review /tmp/review --as agent:reviewer
 
 `./check.sh <path of ord>` starts everything in a throwaway folder and checks the limits above.
+
+## Skills
+
+There are two, in the usual `<name>/SKILL.md` format, so that an agent sees only a name and a
+description until it needs the rest. Claude Code looks for them in `.claude/skills`:
+
+    cd /tmp/work && mkdir .claude && ln -s ../skills .claude/skills
+
+- `working-in-scriptorium`: how work is stored, traced and accepted.
+- `writing-skills`: whether a skill is worth having, and how to find out.
+
+A skill stays only if agents do better with it than without it. [evals/](evals/README.md) has the
+tasks, the program that compares them, and the results.
 
 ## Which texts reach a cloud model
 
@@ -54,6 +68,7 @@ when you change that line and run `ord sync`. For the rules, skills and project 
 
 - `identities/iam.yaml`: people and agents. Add yourself or others here.
 - `packs/scriptorium-ordinatio`: templates, slices and rules for building Ordinatio.
+- `evals/`: compares sets of skills with each other and with having none.
 - `seed/`: the design specification, with neutral names in its examples. It starts
   out as a document in every new instance.
 - `packs/scriptorium-base`: general folder rules and the default crew.
