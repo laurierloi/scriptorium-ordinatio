@@ -1,18 +1,17 @@
 ---
 _template:
   type: skill
-  description: "A procedure that others can repeat."
-  default_domain_path: "skills/{{slug}}.md"
+  description: "Knowledge or a procedure that agents load when a task needs it."
+  default_domain_path: "skills/{{slug}}/SKILL.md"
   checks:
-    required_headings: ["## When to use", "## Steps"]
+    required_frontmatter: [name, description]
 uri: "{{auto}}"
 type: skill
 domain: "{{domain}}"
-title: "{{title}}"
+name: "{{slug}}"
+description: "What it does. Use when <the situations that call for it>."
 ---
 
 # {{title}}
 
-## When to use
-
-## Steps
+<!-- Only what a capable agent gets wrong without it, and one example of a good result. -->

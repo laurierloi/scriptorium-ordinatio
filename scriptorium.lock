@@ -5,11 +5,11 @@ name = "base"
 repo = "packs/scriptorium-base"
 tag = "v0.1.0"
 commit = "directory"
-digest = "7a10c69dbc1bd6cc609809324821706feadaf0bb8f343118225bcb2e747f3140"
+digest = "88e90dc86787b137a2b07d69ad06896e20e8b1d45b0ede85f24c9bc96e9eeff8"
 
 [[pack]]
 name = "ordinatio"
 repo = "packs/scriptorium-ordinatio"
 tag = "v0.1.0"
 commit = "directory"
-digest = "ba9f63fced5d4ed76bb4bb87cfb68f0d4faa6e89abeac825b72bbbab526ddd05"
+digest = "d704a8efec7d06fb9e524f571b6396da097cc2ba0c1d3d08f55ed6213ad29f37"

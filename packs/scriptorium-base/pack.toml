@@ -49,6 +49,12 @@ tier = "working"
 visibility = "shared"
 
 [[path_rules]]
+glob = "project/*/changes/**"
+type = "change"
+tier = "working"
+visibility = "shared"
+
+[[path_rules]]
 glob = "project/*/reviews/**"
 type = "review"
 tier = "working"

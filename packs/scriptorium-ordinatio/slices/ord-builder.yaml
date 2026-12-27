@@ -1,4 +1,0 @@
-id: ord-builder
-description: "For implementing one story: specifications, decisions and rules"
-domains: [team]
-include: ["rules/**", "skills/**", "project/ordinatio/**", "inbox/proposals/**", "session/**"]

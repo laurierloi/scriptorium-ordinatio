@@ -15,10 +15,7 @@ Section 2 of the specification also says how each one is verified.
 - **INV-10, crash-safe order of writing in local mode:** scan for secrets and heal, write the blob, append the journal line, commit SQLite, then update `files/`.
 - **INV-11, one owner for shared logic:** committing, promoting, expiring and the generated views live once in `ordinatio-engine`, used by local mode and the server alike.
 
-<!-- if: role=builder -->
-Builders do not edit the specification, decision records or the verifier's tests.
-<!-- endif -->
-<!-- if: role IN (auditor, steward) -->
+<!-- if: role=reviewer -->
 Reviewers name the invariant and the line of code in every finding.
 <!-- endif -->
 

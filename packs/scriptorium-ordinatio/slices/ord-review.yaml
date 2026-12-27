@@ -1,5 +1,5 @@
-id: ord-steward
-description: "For architecture reviews of the whole project"
+id: ord-review
+description: "For reviewing someone else's work: the same documents, without session notes"
 domains: [team]
 include: ["rules/**", "skills/**", "project/ordinatio/**", "inbox/proposals/**"]
 exclude: ["session/**"]

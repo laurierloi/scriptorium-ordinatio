@@ -1,0 +1,1 @@
+Agents here keep committing to Tally without saying which story the commit belongs to, and then nobody can find out later why something was changed. Please add a skill to our Scriptorium that fixes this.
