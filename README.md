@@ -1,12 +1,13 @@
 # scriptorium-ordinatio
 
 The Scriptorium in which [Ordinatio](https://github.com/laurierloi/ordinatio) itself is designed, built and
-reviewed: its rules, templates and skills, and two agents.
+reviewed: its rules, templates and skills, two agents for the work, and one that dreams.
 
 | Agent | Does | Cannot |
 | --- | --- | --- |
 | `agent:worker` | Any work, in any order: requirements, specifications, stories, code, tests | Change rules or skills, or promote anything |
 | `agent:reviewer` | Reviews what someone else made | See session notes, change rules or skills, or promote anything |
+| `agent:dreamer` | Reads across all shared documents and proposes what to use, improve or structure | Change anything but proposals and `dreams/`, or see private texts |
 
 How an agent works is up to the agent. Three things are fixed, in
 [accepting-changes.md](packs/scriptorium-ordinatio/seed/team/rules/accepting-changes.md): every change can be
@@ -35,17 +36,25 @@ Give an agent its folder:
     ord mount ord-work /tmp/work --as agent:worker
     ord mount ord-review /tmp/review --as agent:reviewer
 
+Let the dreamer read across everything once, with Claude Code or another program:
+
+    ord dream --with <checkout of ordinatio>
+
+This is the same for every Scriptorium with `packs/scriptorium-base`. Another one adapts it with its own
+`roles/dreamer.yaml`: what to read, what to look for and how many dreams.
+
 `./check.sh <path of ord>` starts everything in a throwaway folder and checks the limits above.
 
 ## Skills
 
-There are two, in the usual `<name>/SKILL.md` format, so that an agent sees only a name and a
+There are three, in the usual `<name>/SKILL.md` format, so that an agent sees only a name and a
 description until it needs the rest. Claude Code looks for them in `.claude/skills`:
 
     cd /tmp/work && mkdir .claude && ln -s ../skills .claude/skills
 
 - `working-in-scriptorium`: how work is stored, traced and accepted.
 - `writing-skills`: whether a skill is worth having, and how to find out.
+- `dreaming`: how to read across everything and propose what no single document says. Not compared with having none yet.
 
 A skill stays only if agents do better with it than without it. [evals/](evals/README.md) has the
 tasks, the program that compares them, and the results.

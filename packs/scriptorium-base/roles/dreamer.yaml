@@ -1,7 +1,8 @@
 id: dreamer
-description: Connects findings across shared documents and writes them to dreams/
+description: Reads across shared documents and writes what to use, improve or structure to dreams/
 principal: "agent:dreamer"
 slice: everything
+guide: skills/dreaming/SKILL.md
 schedule: "17 2 * * *"
 max_proposals: 5
 max_failures: 3

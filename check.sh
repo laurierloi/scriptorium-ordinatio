@@ -1,5 +1,5 @@
 #!/bin/bash
-# Starts this Scriptorium in a throwaway folder and checks the limits of the two agents.
+# Starts this Scriptorium in a throwaway folder and checks the limits of the agents.
 #   ./check.sh [<path of the ord program>]
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd); ord=${1:-ord}
@@ -67,4 +67,15 @@ mkdir -p "$t/worker/session"; echo "trying a new index" > "$t/worker/session/ide
 grep -rq "trying a new index" "$t/s/files" || bad "the worker cannot keep notes"
 "$ord" push "$t/reviewer" >/dev/null 2>&1 || true
 if grep -rq "trying a new index" "$t/reviewer"; then bad "the reviewer sees the worker's notes"; fi
-echo "Both agents start, and their limits hold."
+# The dreamer gets its skill and no private text, and stores only dreams.
+mkdir -p "$t/s/files/team/private"; echo "a private thought" > "$t/s/files/team/private/thought.md"
+cat > "$t/one" <<'X'
+#!/bin/sh
+[ -f skills/dreaming/SKILL.md ] || exit 3
+if grep -rq "a private thought" .; then exit 4; fi
+"$1" new dream "One dream" --domain team >&2
+X
+chmod +x "$t/one"
+"$ord" dream -- "$t/one" "$(command -v "$ord")" > "$t/out" 2>&1 || bad "ord dream fails: $(cat "$t/out")"
+[ -f "$t/s/files/team/dreams/one-dream.md" ] || bad "the dream was not stored: $(cat "$t/out")"
+echo "The agents start, and their limits hold."
