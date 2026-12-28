@@ -11,6 +11,8 @@ lint: ignore
 **Baseline Freeze Date:** December 24, 2026  
 **Purpose:** Single self-contained specification providing everything an engineer or shell-capable cloud coding agent needs to implement, test, verify, audit, and deploy Ordinatio (engine & CLI) and Scriptorium 2.0 (declarative configuration packs & workspaces) from M1 through M4 and v2+ seams.
 
+> **Built differently:** `docs/decisions.md` in the `ordinatio` repository lists where the code departs from this document, and `docs/status.md` lists what is tested. Where they differ from sections 3.1 to 3.3, they describe what exists.
+
 # **1\. Executive Summary, Scope, Terminology & Precedence**
 
 ## **1.1 Vision & Core Principle**
@@ -56,7 +58,7 @@ v0 provides **behavioral, data-model, and API contract parity** with v1+ via sha
 
 # **2\. Architectural Invariants (INV-01 – INV-11)**
 
-Checked on every pull request by a reviewer who did not make the change:
+Every change keeps to these. A review by someone who did not make the change checks them:
 
 | ID | Invariant | Verification Method |
 | :---- | :---- | :---- |
@@ -113,52 +115,52 @@ ordinatio/
 
 ## **3.2 Baseline `Cargo.toml` Dependencies (Key Workspace Crates)**
 
-l  
-\[workspace\]  
-resolver \= "2"  
-members \= \[  
-"crates/ordinatio-core",  
-"crates/ordinatio-protocol",  
-"crates/ordinatio-parser",  
-"crates/ordinatio-policy",  
-"crates/ordinatio-store",  
-"crates/ordinatio-config",  
-"crates/ordinatio-engine",  
-"crates/ordinatio-gateway-core",  
-"crates/ordinatio-driver-sync",  
-"bins/ordinatio-cli",  
-\# Added in v1+ / v2+:  
-\# "bins/ordinatio-server",  
-\# "crates/ordinatio-driver-9p",  
-\]
+```toml
+[workspace]
+resolver = "2"
+members = [
+"crates/ordinatio-core",
+"crates/ordinatio-protocol",
+"crates/ordinatio-parser",
+"crates/ordinatio-policy",
+"crates/ordinatio-store",
+"crates/ordinatio-config",
+"crates/ordinatio-engine",
+"crates/ordinatio-gateway-core",
+"crates/ordinatio-driver-sync",
+"bins/ordinatio-cli",
+# Added in v1+ / v2+:
+# "bins/ordinatio-server",
+# "crates/ordinatio-driver-9p",
+]
 
-\[workspace.package\]  
-edition \= "2024"
+[workspace.package]
+edition = "2024"
 
-\[workspace.dependencies\]  
-tokio \= { version \= "1", features \= \["full"\] }  
-serde \= { version \= "1", features \= \["derive"\] }  
-serde\_json \= "1"  
-serde\_yaml\_ng \= "0.10"  
-indexmap \= { version \= "2", features \= \["serde"\] }  
-sqlx \= { version \= "0.8", features \= \["runtime-tokio", "sqlite", "chrono", "uuid"\] } \# add "postgres" in M2  
-object\_store \= { version \= "0.11", features \= \["fs"\] } \# add "aws" in M2  
-pulldown-cmark \= "0.12"  
-notify \= "7"  
-notify-debouncer-mini \= "0.5"  
-sha2 \= "0.10"  
-hex \= "0.4"  
-ulid \= { version \= "1", features \= \["serde"\] }  
-chrono \= { version \= "0.4", features \= \["serde"\] }  
-clap \= { version \= "4", features \= \["derive"\] }  
-thiserror \= "2"  
-proptest \= "1"  
-async-trait \= "0.1"
+[workspace.dependencies]
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml_ng = "0.10"
+indexmap = { version = "2", features = ["serde"] }
+sqlx = { version = "0.8", features = ["runtime-tokio", "sqlite", "chrono", "uuid"] } # add "postgres" in M2
+object_store = { version = "0.11", features = ["fs"] } # add "aws" in M2
+pulldown-cmark = "0.12"
+notify = "7"
+notify-debouncer-mini = "0.5"
+sha2 = "0.10"
+hex = "0.4"
+ulid = { version = "1", features = ["serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4", features = ["derive"] }
+thiserror = "2"
+proptest = "1"
+async-trait = "0.1"
+```
 
-````
 **Note on INV-02:** `ordinatio-core` and `ordinatio-parser` must NOT depend on `tokio`, `sqlx`, `object_store`, `notify`, `reqwest`, or `std::fs`.
 
-### 3.3 Single-Ownership Crate Matrix
+## **3.3 Single-Ownership Crate Matrix**
 | Capability | Single Owning Crate | Abstraction Seam | v0 (`ord --local` + Drive/Dropbox) | v1+ (`ordinatio-server` + Postgres/S3) |
 | --- | --- | --- | --- | --- |
 | Domain model & invariants | `ordinatio-core` | Pure structs/newtypes (`Uri`, `Document`, `RdfQuad`, `CallerContext`, `PathValidator`, `ErrorPayload`) | Same crate | Same crate |
@@ -173,7 +175,7 @@ async-trait \= "0.1"
 | Client sync, cache & conflicts | `ordinatio-gateway-core` | `GatewayCore<C: ControlPlane>` (external `state.json`, cache, `.conflict`, `_errors/`) | Calls `LocalControlPlane` | Calls `HttpControlPlaneClient` |
 | POSIX filesystem driver | `ordinatio-driver-sync` | Materializer (`0444`/`0644`), debounced `notify` watcher | Same crate | Same crate (swappable with `driver-9p` in v2) |
 
-### 3.4 Repo 2: `scriptorium-*` (Configuration Repos)
+## **3.4 Repo 2: `scriptorium-*` (Configuration Repos)**
 ```text
 scriptorium-acme/
 ├── scriptorium.toml    # Instance ID, default TTLs, prefix maps, relation schemas, assets, trust/hook allowlists
@@ -185,7 +187,7 @@ scriptorium-acme/
 ├── migrations/         # Optional declarative doc codemod manifests (v1_to_v2.yaml, T3-07)
 ├── roles/              # Optional autonomous role/run manifests (cron, caps, circuit breaker, T3-05)
 └── seed/               # Bootstrap canonical docs (rules/, skills/)
-````
+```
 
 # **4\. Addressing, Path Conventions, Frontmatter & Templates**
 
@@ -441,26 +443,27 @@ attr       := "role" | "group" | "domain" | "project" | "tier" | "cap"
 
 ## **5.1 v0 Cloud-Sync Layout (Google Drive / Dropbox Safe, FR-20–FR-22)**
 
-**Hard Rule:** Never place a live WAL SQLite database inside Google Drive or Dropbox.t  
-\~/Dropbox/Scriptorium/                     \# Synced across PC & Phone  
-├── .ordignore                             \# Excludes .obsidian/, .trash/, .vscode/, .DS\_Store, \*.swp, \_errors/, .conflict..md  
-├── files/                                 \# Human/phone-readable current state (NOT vault/)  
-│   ├── personal/  
-│   │   ├── inbox/mobile/                  \# Only folder exposed to mobile agent apps (FR-24)  
-│   │   ├── rules/  
-│   │   └── project/  
-│   └── acme/  
-└── .ordinatio/  
-├── objects/sha256//         \# Write-once immutable SHA-256 blobs  
-├── journal/.jsonl         \# Append-only per-device JSONL logs  
-└── snapshots/                         \# Optional checksummed compaction snapshots (T4-09)
+**Hard Rule:** Never place a live WAL SQLite database inside Google Drive or Dropbox.
 
-\~/.local/share/ordinatio/                  \# LOCAL DISK ONLY (never synced, INV-04)  
-└── index.sqlite                           \# Disposable WAL Master Index, FTS5, rdf\_quads, sync\_state
+```text
+~/Dropbox/Scriptorium/                     # Synced across PC & Phone
+├── .ordignore                             # Excludes .obsidian/, .trash/, .vscode/, .DS_Store, *.swp, _errors/, .conflict..md
+├── files/                                 # Human/phone-readable current state (NOT vault/)
+│   ├── personal/
+│   │   ├── inbox/mobile/                  # Only folder exposed to mobile agent apps (FR-24)
+│   │   ├── rules/
+│   │   └── project/
+│   └── acme/
+└── .ordinatio/
+├── objects/sha256//         # Write-once immutable SHA-256 blobs
+├── journal/.jsonl         # Append-only per-device JSONL logs
+└── snapshots/                         # Optional checksummed compaction snapshots (T4-09)
 
-````
+~/.local/share/ordinatio/                  # LOCAL DISK ONLY (never synced, INV-04)
+└── index.sqlite                           # Disposable WAL Master Index, FTS5, rdf_quads, sync_state
+```
 
-### 5.2 Frozen Parity-Safe SQLite DDL (`migrations/sqlite/0001_init.sql`)
+## **5.2 Frozen Parity-Safe SQLite DDL (`migrations/sqlite/0001_init.sql`)**
 ```sql
 PRAGMA journal_mode = WAL;
 PRAGMA foreign_keys = ON;
@@ -640,7 +643,7 @@ CREATE TABLE IF NOT EXISTS sync_state (
     key                TEXT PRIMARY KEY,
     value              TEXT NOT NULL
 );
-````
+```
 
 ## **5.3 Milestone-Gated Extension Tables (SQLite & PostgreSQL Equivalents)**
 
@@ -693,20 +696,22 @@ GRANT INSERT, SELECT ON iam_audit_log TO scr_admin;
 
 ## **5.5 `_graph/trama.jsonl` & Graph Export Formats (FR-27, FR-28)**
 
-Each line of slice-scoped `_graph/trama.jsonl`:n  
-{"g":"scr://acme","s":"scr://acme/task/01J...","p":"bb:depends\_on","o":"scr://acme/spec/01J...","kind":"uri","src":"scr://acme/task/01J..."}  
-{"g":"scr://acme","s":"scr://acme/task/01J...","p":"bb:status","o":"ready","kind":"literal","dt":"xsd:string","src":"scr://acme/task/01J..."}
+Each line of slice-scoped `_graph/trama.jsonl`:
 
-````
+```json
+{"g":"scr://acme","s":"scr://acme/task/01J...","p":"bb:depends_on","o":"scr://acme/spec/01J...","kind":"uri","src":"scr://acme/task/01J..."}
+{"g":"scr://acme","s":"scr://acme/task/01J...","p":"bb:status","o":"ready","kind":"literal","dt":"xsd:string","src":"scr://acme/task/01J..."}
+```
+
 Owner-scoped private graph exports map `g` to `scr://<domain>/private/<owner_id>`. `ord graph export --format jsonl|nquads|trig|jsonld|turtle|dot|mermaid` strips `src` for pure RDF formats (`nquads`, `trig`, `jsonld`, `turtle`).
 
-### 5.6 v0 Journal Record Format & Causal Replay (FR-21, T4-09)
+## **5.6 v0 Journal Record Format & Causal Replay (FR-21, T4-09)**
 Append-only `.ordinatio/journal/<machine-id>.jsonl`:
 ```json
 {"seq":1,"event_id":"01J...","ts":"2026-12-24T15:30:00Z","machine":"pc-home-01","op":"upsert","uri":"scr://personal/task/01J...","domain":"personal","project":"setup","path":"project/setup/tasks/setup-v0.md","display_path":"project/setup/tasks/setup-v0.md","doc_type":"task","tier":"working","visibility":"shared","owner_id":"user:jf","owner_agents_allowed":false,"model_policy":"local_only","no_dream":false,"source_trust":"human_authored","version_id":"01J...","parent_version_id":null,"sha256":"9f86d0...","has_conditionals":false,"origin_pack":null,"origin_sha256":null,"expires_at":null,"deleted_at":null,"author_id":"user:jf","act_as_id":null,"act_chain":[],"delegation_depth":0,"derived_from":[]}
 {"seq":2,"event_id":"01J...","ts":"2026-12-24T15:40:00Z","machine":"pc-home-01","op":"alias","alias_uri":"scr://personal/proposal/01J...","canonical_uri":"scr://personal/skill/01J...","reason":"promotion","created_by":"user:jf"}
 {"seq":3,"event_id":"01J...","ts":"2026-12-24T16:00:00Z","machine":"pc-home-01","op":"tombstone","uri":"scr://personal/session/01J...","domain":"personal","doc_type":"session","title":"Run 04","last_version_id":"01J...","last_blob_sha256":"ab12...","reason":"ttl_expired","expired_at":"2026-12-24T16:00:00Z"}
-````
+```
 
 * Replay causally by `parent_version_id`, using `(ts, version_id)` only as a tie-breaker across unrelated roots.  
 * Detect concurrent forks (same `parent_version_id` or Drive/Dropbox `* (conflicted copy *)` filenames) and route to `.conflict.<author>.md` rather than silent last-write-wins.  
@@ -894,9 +899,9 @@ External MCP gateways validate JWTs via `/.well-known/jwks.json`, filter `tools/
 
 ## **8.6 Governance Roles & Bootstrap Packs**
 
-* **Level 1 (`scriptorium-ordinatio` — Building Ordinatio):** agents choose how they work. Two identities keep making and reviewing apart: `agent:worker` (any work: specs, stories, code, tests) and `agent:reviewer` (excluded from `session/`, reviews what it did not make; also reviews security where access, auth, secrets, conditional text or delegation change). Every change leaves a stored record that links what asked for it, the commit and the checks. Only human Domain Maintainers merge, promote ADRs or relax invariants.  
+* **Level 1 (`scriptorium-ordinatio` — Building Ordinatio):** agents choose how they work. Two identities keep making and reviewing apart: `agent:worker` (any work: specs, stories, code, tests) and `agent:reviewer` (excluded from `session/`, reviews what it did not make; also reviews security where access, auth, secrets, conditional text or delegation change). A stored record that links what asked for a change, the commit and the checks is suggested, and so is a review by someone else. The security review is required. Only human Domain Maintainers merge, promote ADRs or relax invariants.  
 * **Level 2 (`scriptorium-base` — Default Operational Crew):** `agent:dreamer` (nightly/weekly co-extent synthesis → `dreams/`), `agent:curator` (hygiene reports, broken links, `uri_aliases`, tombstones, orphan nodes, `PathTypeMismatch`, rot/staleness), `agent:promoter` (pre-reaper 48h scan → `inbox/proposals/`), `agent:skill-smith` (recurring workflows → `skills/` proposals), `agent:archivist` (durable facts → atomic `memory` proposals with `prov:wasDerivedFrom`).  
-* **Built-In Starter Skills (`seed/skills/<name>/SKILL.md`, mounted `0444`):** `working-in-scriptorium`, `writing-skills`. A skill ships only if agents do better with it than without it.
+* **Built-In Starter Skills (`seed/skills/<name>/SKILL.md`, mounted `0444`):** `working-in-scriptorium`, `writing-skills`. The simplest thing that works comes first: a clear command or template, then a prompt, then a skill, then a role. A skill ships only if agents do better with it than without it.
 
 # **9\. Complete `ord` CLI Surface & Exit Codes**
 
@@ -927,6 +932,17 @@ All commands support deterministic `--json` output, `--ctx=<instance>`, and dele
 | `ord digest [--format md|json]` | M4 | Attention/triage digest respecting INV-07 (T4-06). |
 | `ord fsck [--fix-safe]` | v0/v1+ | Audits DB ↔ blobs ↔ `rdf_quads` ↔ `uri_aliases` ↔ tombstones ↔ journal integrity (T4-07). |
 | `ord login --provider=<id>` / `ord token mint --agent=<a> --slice=<s> --ttl=1h` | v1+ | PKCE/Device Code login into OS keychain; delegated human ∩ agent JWT issuance. |
+| `ord dream [<role>] [--with <folder>]` | v0 | Lets an agent read across everything once and propose what to use, improve or structure. |
+| `ord log <path>` / `ord show <path> [--version <id>]` / `ord restore <path> [--version <id>]` | v0/v1+ | Lists the versions of a document, prints one, and brings back a deleted document or an older text. |
+| `ord share <path> [--with <name>] [--write|--link|--recursive]` / `ord unshare <path>` / `ord shares` | v0/v1+ | Shares the caller's own documents, ends that, and lists what is shared. `--link` needs a team server. |
+| `ord remote [set <remote:folder>|off]` | v0 | Syncs through a storage service with rclone. |
+| `ord hold <path> [--off]` | v0/v1+ | Legal hold: the document never expires and cannot be erased. |
+| `ord snapshot` | v0 | Stores a checked copy of the index. |
+| `ord validate [--slice <s>]` | v0/v1+ | Checks the graph with the allowed validators. |
+| `ord bundle <slice> --out <file>` / `ord bundle open <file> <dir>` | v0/v1+ | A slice as one file, for places without a connection. |
+| `ord run exec|claim|finish|list` | v1+ | Does or claims a scheduled agent's work, if it is due. |
+| `ord purge <path> --confirm` | v1+ | Erases a document and its history for good. |
+| `ord whoami` / `ord logout` | v1+ | Shows who is signed in, and signs out. |
 | `ord admin bootstrap|validate|diff|apply|export|grant|revoke|suspend|link-identity|audit` | v1+ | `scr_admin` IAM operations with mandatory `iam_audit_log` entries. |
 
 ---

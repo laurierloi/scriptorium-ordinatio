@@ -2,7 +2,10 @@ id: dreamer
 description: Reads across shared documents and writes what to use, improve or structure to dreams/
 principal: "agent:dreamer"
 slice: everything
-guide: skills/dreaming/SKILL.md
 schedule: "17 2 * * *"
 max_proposals: 5
 max_failures: 3
+prompt: |
+  Go once over everything here and dream: what does it show that nobody has written down yet, and what should be
+  used, improved or structured differently? Read `dreams/` first, and do not repeat what is there. Write each dream
+  with the template `dream`. None is a valid result.

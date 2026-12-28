@@ -1,0 +1,1 @@
+Please go once over everything in our Scriptorium and dream: what does it show that nobody has written down yet, and what should we use, improve or structure differently? The code is in `repo`. Write at most 5 dreams with the template `dream`, and change nothing else. Do not run `ord push`; I do that after you.
