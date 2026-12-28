@@ -9,10 +9,10 @@ reviewed: its rules, templates and skills, two agents for the work, and one that
 | `agent:reviewer` | Reviews what someone else made | Change anything but reviews, audits, its own notes and proposals, or see others' session notes |
 | `agent:dreamer` | Reads across all shared documents and proposes what to use, improve or structure | Change anything but proposals and `dreams/`, or see private texts |
 
-How an agent works is up to the agent. Three things are fixed, in
-[accepting-changes.md](packs/scriptorium-ordinatio/seed/team/rules/accepting-changes.md): every change can be
-traced, someone else reviews it, and a person accepts it. Each document names its author in `owner`, so
-you can see that a review came from the reviewer.
+How an agent works is up to the agent. One thing is fixed, in
+[accepting-changes.md](packs/scriptorium-ordinatio/seed/team/rules/accepting-changes.md): a person accepts every
+change. A stored record of the work and a review by someone else are suggestions. Each document names its author in
+`owner`, so you can see that a review came from the reviewer.
 
 > **Early software.** The [Ordinatio README](https://github.com/laurierloi/ordinatio#readme) lists what is
 > not tested yet.
