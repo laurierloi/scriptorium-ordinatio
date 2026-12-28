@@ -57,18 +57,17 @@ if edit reviewer "$t/reviewer/$story"; then bad "the reviewer changed a story"; 
 rm -f "$t/reviewer/$story"; "$ord" push "$t/reviewer" >/dev/null 2>&1 || true
 mkdir -p "$t/reviewer/project/ordinatio/audits"; echo "All points hold." > "$t/reviewer/project/ordinatio/audits/try.md"
 "$ord" push "$t/reviewer" > "$t/out" 2>&1 || bad "the reviewer cannot store an audit: $(cat "$t/out")"
-# What an agent may not do, it asks for, and a person runs exactly that.
+# A person sees the text first, and then accepts exactly that.
 idea=$(sed -n 's/^uri: //p' "$t/worker/inbox/proposals/idea-of-worker.md")
-(cd "$t/worker" && "$ord" request "Useful for everyone" -- promote "$idea" --to canonical --type rule --path rules/idea.md) > "$t/out" 2>&1 || bad "the worker cannot ask: $(cat "$t/out")"
 "$ord" sync >/dev/null
-if [ -e "$t/s/files/team/rules/idea.md" ]; then bad "a request ran without approval"; fi
-ask=$(grep -rh '^uri: ' "$t/s/files/team/inbox/proposals/requests" | sed 's/^uri: //'); [ -n "$ask" ] || bad "the request was not stored"
-"$ord" approve "$ask" > "$t/out" 2>&1 || true
-v=$(grep -oE -- '--version [^ `]+' "$t/out" | tail -1 | cut -d' ' -f2); [ -n "$v" ] || bad "ord approve names no version: $(cat "$t/out")"
-if (cd "$t/worker" && "$ord" approve "$ask" --version "$v") >/dev/null 2>&1; then bad "the worker can approve"; fi
-"$ord" approve "$ask" --version "$v" > "$t/out" 2>&1 || bad "the request cannot be approved: $(cat "$t/out")"
+accept=(promote "$idea" --to canonical --type rule --path rules/idea.md --attest-trust)
+"$ord" "${accept[@]}" > "$t/out" 2>&1 || true
+if [ -e "$t/s/files/team/rules/idea.md" ]; then bad "a rule was accepted before anyone saw its text"; fi
+v=$(grep -oE -- '--version [^ `]+' "$t/out" | tail -1 | cut -d' ' -f2); [ -n "$v" ] || bad "no version is named: $(cat "$t/out")"
+if (cd "$t/worker" && "$ord" "${accept[@]}" --version "$v") >/dev/null 2>&1; then bad "the worker accepted a rule"; fi
+"$ord" "${accept[@]}" --version "$v" > "$t/out" 2>&1 || bad "the rule cannot be accepted: $(cat "$t/out")"
 "$ord" sync >/dev/null
-[ -f "$t/s/files/team/rules/idea.md" ] || bad "the approved command did not run: $(cat "$t/out")"
+[ -f "$t/s/files/team/rules/idea.md" ] || bad "the accepted rule is missing: $(cat "$t/out")"
 if grep -rq "was here" "$t/s/files/team/rules" "$t/s/files/team/skills"; then bad "an edit of a rule or skill got through"; fi
 if [ -e "$t/s/files/team/.claude" ]; then bad "the link to the skills was stored"; fi
 # The agents run in the cloud, so whatever has to stay local never reaches them.

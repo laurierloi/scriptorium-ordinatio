@@ -36,12 +36,6 @@ Give an agent its folder:
     ord mount ord-work /tmp/work --as agent:worker
     ord mount ord-review /tmp/review --as agent:reviewer
 
-What an agent may not do, it asks for. You see the exact command with its text, and it runs once:
-
-    ord approve                                  # what waits for you
-    ord approve <request>                        # the command, the reason, the risk and the text
-    ord approve <request> --version <id>         # run exactly that
-
 `ord mount` keeps an agent from mistakes, not from your files. For an agent that reads texts from
 outside, use the container in `deploy/agent/` of the Ordinatio repository.
 

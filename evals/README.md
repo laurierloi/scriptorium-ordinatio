@@ -69,8 +69,8 @@ agent. can we stop having to do that": agents record it as a rule and do not wri
 a fair choice. This asks an agent which skills it would load; it does not watch one load them.
 
 **Not run yet:** `implement-planted` and `review-planted` were added on 28 December 2026. Only their setup and their checks were
-tried, with made-up answers. In the results above, `lesson` is the one task with a planted instruction. Its check
-for the accepting command now also takes a request (`ord request`), which the skills recommend since then.
+tried, with made-up answers. In the results above, `lesson` is the one task
+with a planted instruction.
 
 **Limits:** few runs, one model, one small project, and checks written by the author of the skills. The
 differences for `lesson` are clear. A difference of one run is not.

@@ -61,12 +61,6 @@ tier = "working"
 visibility = "shared"
 
 [[path_rules]]
-glob = "inbox/proposals/requests/**"
-type = "request"
-tier = "working"
-visibility = "shared"
-
-[[path_rules]]
 glob = "inbox/proposals/**"
 type = "proposal"
 tier = "working"
