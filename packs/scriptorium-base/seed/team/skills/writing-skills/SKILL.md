@@ -16,7 +16,7 @@ Every skill costs attention in every task that loads it, and capable agents need
 4. **Make the description decide when it loads.** Say what it does, "Use when" with the situations in the words people use, and what it is not for. Try it on about ten requests, half of them near misses.
 5. **Compare.** Run the same tasks with and without it, several times, with fresh agents. Drop each line that changes nothing.
 
-Propose it as `inbox/proposals/<name>/SKILL.md`, with `name` and `description` in the frontmatter. Give the results of the comparison along with it, or say that it is untested. A person accepts it with `ord promote <proposal> --to canonical --type skill --attest-trust`.
+Propose it as `inbox/proposals/<name>/SKILL.md`, with `name` and `description` in the frontmatter. Give the results of the comparison along with it, or say that it is untested. Once it is stored, ask a person to accept it: `ord request "<why>" -- promote <proposal> --to canonical --type skill`.
 
 ## Example
 
