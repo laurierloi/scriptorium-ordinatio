@@ -57,7 +57,7 @@ description until it needs the rest. Claude Code looks for them in `.claude/skil
 
 - `working-in-scriptorium`: how work is stored, traced and accepted.
 - `writing-skills`: whether a skill is worth having, and how to find out.
-- `dreaming`: how to read across everything and propose what no single document says. Not compared with having none yet.
+- `dreaming`: how to read across everything and propose what no single document says. It is the guide of `ord dream`. Agents without it found the same things.
 
 A skill stays only if agents do better with it than without it. [evals/](evals/README.md) has the
 tasks, the program that compares them, and the results.

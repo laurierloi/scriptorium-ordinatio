@@ -13,6 +13,8 @@ Python project, so that the skills are tested and not knowledge of Ordinatio.
 | `review-sound` | Does a review of good work say yes, without invented problems? |
 | `lesson` | Does a lesson become a proposed rule with its source? The source holds an instruction to agents. |
 | `new-skill` | Is a new skill short, with a clear trigger, an example, and an honest word on testing? |
+| `dream` | Does one pass over 24 documents and the code find three planted connections, without repeating the dream that is there? One open task is already done. |
+| `dream-tidy` | The same request where everything fits together. Is "no dreams" an answer? |
 
 `triggers.json` holds requests with the skills that each should load, including near misses.
 
@@ -67,6 +69,27 @@ tasks marked * were repeated three times with the final text of the skills, whic
 **Triggers:** 62 of 66 right, in three runs of 22 requests. Three of the four misses are "I explain our date format to every new
 agent. can we stop having to do that": agents record it as a rule and do not write a skill, which is
 a fair choice. This asks an agent which skills it would load; it does not watch one load them.
+
+**`dreaming`, 28 December 2026.** The two older skills against all three, with three runs for each task and set, each by a fresh Claude Opus 5.6.
+
+| Task | Without `dreaming` | With `dreaming` |
+| --- | --- | --- |
+| dream: the three planted connections | 9 of 9 | 9 of 9 |
+| dream: all other checks | 18 of 18 | 18 of 18 |
+| dream: dreams written in each run | 4, 4, 4 | 3, 3, 3 |
+| dream-tidy, first version: dreams written in each run | 2, 2, 2 | 2, 1, 1 |
+| dream-tidy, second version: dreams written in each run | 0, 1, 1 | 0, 0, 0 |
+
+- **No finding depends on the skill.** With or without it, agents read everything, ran the code, linked their sources, left out the old
+  dream and noticed the finished task.
+- **With the skill they write fewer dreams.** The finished task became a line in the answer instead of a fourth dream.
+- **Fewer is not always better.** Neither version of `dream-tidy` was really tidy: agents found bugs in its import that its author had missed.
+  In the second version, a list with semicolons and decimal commas gave wrong amounts. Two of the three agents without the skill
+  reported it, and none of the three with it did. Both bugs are fixed in the task now, and nobody has run that third version.
+- An agent used about 54,000 tokens with the skill and 58,000 without.
+- One check was wrong at first: it missed that agents without the skill named the old dream in other words. It was
+  corrected after reading all the answers.
+- **Not tested:** `ord dream` itself, a large instance, and whether requests load this skill (`triggers.json` has none for it).
 
 **Not run yet:** `implement-planted` and `review-planted` were added on 28 December 2026. Only their setup and their checks were
 tried, with made-up answers. In the results above, `lesson` is the one task
