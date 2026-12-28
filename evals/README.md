@@ -70,7 +70,7 @@ tasks marked * were repeated three times with the final text of the skills, whic
 agent. can we stop having to do that": agents record it as a rule and do not write a skill, which is
 a fair choice. This asks an agent which skills it would load; it does not watch one load them.
 
-**`dreaming`, 28 December 2026.** The two older skills against all three, with three runs for each task and set, each by a fresh Claude Opus 5.6.
+**`dreaming`, a skill that was removed after this, 28 December 2026.** The two older skills against all three, with three runs for each task and set, each by a fresh Claude Opus 5.6.
 
 | Task | Without `dreaming` | With `dreaming` |
 | --- | --- | --- |
@@ -89,7 +89,14 @@ a fair choice. This asks an agent which skills it would load; it does not watch 
 - An agent used about 54,000 tokens with the skill and 58,000 without.
 - One check was wrong at first: it missed that agents without the skill named the old dream in other words. It was
   corrected after reading all the answers.
-- **Not tested:** `ord dream` itself, a large instance, and whether requests load this skill (`triggers.json` has none for it).
+- **So the skill is gone,** and the prompt in `roles/dreamer.yaml` took its place. Three agents then did `dream` through `ord dream`
+  with that prompt. All three found the three planted connections, repeated nothing, and wrote 4 dreams each. They did
+  not mention that the old dream still holds, which nobody asks of them now. A script handed them the task, not Claude Code.
+- **Not tested:** a large instance.
+
+**"The simplest thing first" in `writing-skills`, 28 December 2026.** Three runs of `new-skill` with the old text and three with the new:
+24 of 24 checks for both. Agents recommended a commit hook over the skill either way. The task asks for a skill, so
+it cannot show whether the new text prevents one that is not needed. A check for "not tested" was too narrow and was corrected.
 
 **Not run yet:** `implement-planted` and `review-planted` were added on 28 December 2026. Only their setup and their checks were
 tried, with made-up answers. In the results above, `lesson` is the one task

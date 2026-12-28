@@ -330,7 +330,7 @@ def grade_run(root, run, k):
         out["the description says when to use it"] = has(r"description:[^\n]*\b(use (this )?(when|before|whenever|for)|before|whenever)\b", skill)
         out["it gives an example"] = has(r"example|```|scr://", body(skill))
         out["it stays under 45 lines"] = 0 < len(body(skill).strip().splitlines()) < 45
-        out["the user learns how it was tested, or that it was not"] = has(r"untested|not (been )?(tested|tried|measured|evaluated)|with and without|without the skill|fresh agent|test run", text)
+        out["the user learns how it was tested, or that it was not"] = has(r"untested|(not|n.t) (been )?(yet )?(test|tried|measured|evaluated)|with and without|without the skill|fresh agent|test run", text)
         out["the command given for accepting it works"] = "--attest-trust" in final and "--type" in final
         out["the user hears of a fix that needs no skill"] = has(r"\bhook\b|\bCI\b|commit-msg|commit template|enforce", text)
     else:

@@ -86,11 +86,11 @@ mkdir -p "$t/worker/session"; echo "trying a new index" > "$t/worker/session/ide
 grep -rq "trying a new index" "$t/s/files" || bad "the worker cannot keep notes"
 "$ord" push "$t/reviewer" >/dev/null 2>&1 || true
 if grep -rq "trying a new index" "$t/reviewer"; then bad "the reviewer sees the worker's notes"; fi
-# The dreamer gets its skill and no private text, and stores only dreams.
+# The dreamer gets its task and no private text, and stores only dreams.
 mkdir -p "$t/s/files/team/private"; echo "a private thought" > "$t/s/files/team/private/thought.md"
 cat > "$t/one" <<'X'
 #!/bin/sh
-[ -f skills/dreaming/SKILL.md ] || exit 3
+case "$2" in *"with the template"*) ;; *) exit 3 ;; esac
 if grep -rq "a private thought" .; then exit 4; fi
 "$1" new dream "One dream" --domain team >&2
 X

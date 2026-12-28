@@ -7,7 +7,11 @@ description: Finds out whether a skill is worth having, then writes it and tests
 Every skill costs attention in every task that loads it, and capable agents need few. Let the evidence decide.
 
 1. **Watch it fail first.** Give a fresh agent a real task without the skill. If it does well, there is nothing to write.
-2. **Fix the cause where you can.** A clearer command, error message, template, test or access right works even when nobody reads a skill.
+2. **Take the simplest thing that works,** and go one step further only when a test shows that it falls short:
+   1. Fix the cause: a clearer command, error message, template, test or access right works even when nobody reads a skill.
+   2. A prompt: a sentence or two in the request, or in the role that sends it.
+   3. A skill, when different requests need the same knowledge.
+   4. A role, when the work needs access rights or a schedule of its own.
 3. **Write only what was missing:** the fact, the limit or the reason, not steps that an agent finds by itself. Add one example of a good result.
 4. **Make the description decide when it loads.** Say what it does, "Use when" with the situations in the words people use, and what it is not for. Try it on about ten requests, half of them near misses.
 5. **Compare.** Run the same tasks with and without it, several times, with fresh agents. Drop each line that changes nothing.

@@ -50,16 +50,17 @@ This is the same for every Scriptorium with `packs/scriptorium-base`. Another on
 
 ## Skills
 
-There are three, in the usual `<name>/SKILL.md` format, so that an agent sees only a name and a
+There are two, in the usual `<name>/SKILL.md` format, so that an agent sees only a name and a
 description until it needs the rest. Claude Code looks for them in `.claude/skills`:
 
     cd /tmp/work && mkdir .claude && ln -s ../skills .claude/skills
 
 - `working-in-scriptorium`: how work is stored, traced and accepted.
 - `writing-skills`: whether a skill is worth having, and how to find out.
-- `dreaming`: how to read across everything and propose what no single document says. It is the guide of `ord dream`. Agents without it found the same things.
 
-A skill stays only if agents do better with it than without it. [evals/](evals/README.md) has the
+The simplest thing that works comes first: a clear command or template, then a prompt, then a skill, then a role. Each step
+has to be needed, and a test shows that. So `ord dream` has a prompt in `roles/dreamer.yaml` and no skill: agents found
+the same things without one. [evals/](evals/README.md) has the
 tasks, the program that compares them, and the results.
 
 ## Which texts reach a cloud model
