@@ -1,6 +1,6 @@
 # Architecture invariants
 
-Every change to Ordinatio is reviewed against INV-01 to INV-11 of the design specification.
+Every change to Ordinatio keeps to INV-01 to INV-11 of the design specification. A review checks it against them; `accepting-changes.md` says when one is required.
 Section 2 of the specification also says how each one is verified.
 
 - **INV-01, engine and configuration are separate:** the code contains no domain names, folder conventions, slice definitions, role names, relation predicates or document schemas, also in local mode.

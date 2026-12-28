@@ -58,7 +58,7 @@ v0 provides **behavioral, data-model, and API contract parity** with v1+ via sha
 
 # **2\. Architectural Invariants (INV-01 – INV-11)**
 
-Checked on every pull request by a reviewer who did not make the change:
+Every change keeps to these. A review by someone who did not make the change checks them:
 
 | ID | Invariant | Verification Method |
 | :---- | :---- | :---- |
@@ -899,7 +899,7 @@ External MCP gateways validate JWTs via `/.well-known/jwks.json`, filter `tools/
 
 ## **8.6 Governance Roles & Bootstrap Packs**
 
-* **Level 1 (`scriptorium-ordinatio` — Building Ordinatio):** agents choose how they work. Two identities keep making and reviewing apart: `agent:worker` (any work: specs, stories, code, tests) and `agent:reviewer` (excluded from `session/`, reviews what it did not make; also reviews security where access, auth, secrets, conditional text or delegation change). A stored record that links what asked for a change, the commit and the checks is suggested, and so is a review by someone else. Only human Domain Maintainers merge, promote ADRs or relax invariants.  
+* **Level 1 (`scriptorium-ordinatio` — Building Ordinatio):** agents choose how they work. Two identities keep making and reviewing apart: `agent:worker` (any work: specs, stories, code, tests) and `agent:reviewer` (excluded from `session/`, reviews what it did not make; also reviews security where access, auth, secrets, conditional text or delegation change). A stored record that links what asked for a change, the commit and the checks is suggested, and so is a review by someone else. The security review is required. Only human Domain Maintainers merge, promote ADRs or relax invariants.  
 * **Level 2 (`scriptorium-base` — Default Operational Crew):** `agent:dreamer` (nightly/weekly co-extent synthesis → `dreams/`), `agent:curator` (hygiene reports, broken links, `uri_aliases`, tombstones, orphan nodes, `PathTypeMismatch`, rot/staleness), `agent:promoter` (pre-reaper 48h scan → `inbox/proposals/`), `agent:skill-smith` (recurring workflows → `skills/` proposals), `agent:archivist` (durable facts → atomic `memory` proposals with `prov:wasDerivedFrom`).  
 * **Built-In Starter Skills (`seed/skills/<name>/SKILL.md`, mounted `0444`):** `working-in-scriptorium`, `writing-skills`, `dreaming`. A skill ships only if agents do better with it than without it. `dreaming` is an exception: `ord dream` needs a guide, and agents did no better with it than without it.
 
