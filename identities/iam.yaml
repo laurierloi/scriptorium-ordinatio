@@ -9,6 +9,9 @@ bundles:
 # `model_policy_floor` says where an agent's model runs. These run on a cloud service. Write
 # `local_only` only for an agent whose model runs on your own computers: it can then read
 # documents that must not leave them.
+#
+# `read_only` lists what an agent cannot change, and `writable` the only paths that it can.
+# Proposals are always possible, so an agent can still suggest a better text.
 principals:
   - id: "user:laurierloi"
     kind: human
@@ -18,12 +21,14 @@ principals:
     kind: agent
     bundles: [author]
     domains: [team]
+    read_only: ["project/*/specs/**"]
     model_policy_floor: approved_cloud
   - id: "agent:reviewer"
     kind: agent
     bundles: [author]
     roles: [reviewer]
     domains: [team]
+    writable: ["project/*/reviews/**", "project/*/audits/**", "session/**"]
     model_policy_floor: approved_cloud
   - id: "agent:dreamer"
     kind: agent
@@ -34,19 +39,23 @@ principals:
     kind: agent
     bundles: [author]
     domains: [team]
+    read_only: ["project/*/specs/**"]
     model_policy_floor: approved_cloud
   - id: "agent:promoter"
     kind: agent
     bundles: [author]
     domains: [team]
+    read_only: ["project/*/specs/**"]
     model_policy_floor: approved_cloud
   - id: "agent:skill-smith"
     kind: agent
     bundles: [author]
     domains: [team]
+    read_only: ["project/*/specs/**"]
     model_policy_floor: approved_cloud
   - id: "agent:archivist"
     kind: agent
     bundles: [author]
     domains: [team]
+    read_only: ["project/*/specs/**"]
     model_policy_floor: approved_cloud
