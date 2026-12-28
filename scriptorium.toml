@@ -14,7 +14,21 @@ passthrough_globs = ["assets/**", "*.png", "*.pdf"]
 
 [policy]
 proposal_globs = ["inbox/proposals/**", "dreams/**"]
-attest_globs = ["rules/**", "skills/**"]
+# Agents do what these say, so a person answers for every change. Coding agents also follow
+# CLAUDE.md and AGENTS.md, in any folder.
+attest_globs = ["rules/**", "skills/**", "**/CLAUDE.md", "**/AGENTS.md"]
+# Where agents ask for what only a person may do: `ord request`, and `ord approve` for you.
+requests_path = "inbox/proposals/requests"
+max_waiting_proposals = 20
 pack_updates_path = "inbox/proposals/pack-updates"
 schema_migrations_path = "inbox/proposals/schema-migrations"
 transfers_path = "inbox/transfers"
+
+# Processes that agents can ask for and that run once you approve them, such as a release.
+# `run` names a file here and exactly what it contains; `env` lists what it gets from yours.
+# [[actions]]
+# id = "release"
+# description = "Builds a version and publishes it"
+# run = "actions/release.sh sha256:<output of sha256sum>"
+# env = ["GH_TOKEN"]
+# risk = "high"

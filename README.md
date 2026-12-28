@@ -5,8 +5,8 @@ reviewed: its rules, templates and skills, two agents for the work, and one that
 
 | Agent | Does | Cannot |
 | --- | --- | --- |
-| `agent:worker` | Any work, in any order: requirements, specifications, stories, code, tests | Change rules or skills, or promote anything |
-| `agent:reviewer` | Reviews what someone else made | See session notes, change rules or skills, or promote anything |
+| `agent:worker` | Any work, in any order: requirements, stories, code, tests, and proposals for specifications | Change specifications, rules or skills, or promote anything |
+| `agent:reviewer` | Reviews what someone else made | Change anything but reviews, audits, its own notes and proposals, or see others' session notes |
 | `agent:dreamer` | Reads across all shared documents and proposes what to use, improve or structure | Change anything but proposals and `dreams/`, or see private texts |
 
 How an agent works is up to the agent. Three things are fixed, in
@@ -35,6 +35,15 @@ Give an agent its folder:
 
     ord mount ord-work /tmp/work --as agent:worker
     ord mount ord-review /tmp/review --as agent:reviewer
+
+What an agent may not do, it asks for. You see the exact command with its text, and it runs once:
+
+    ord approve                                  # what waits for you
+    ord approve <request>                        # the command, the reason, the risk and the text
+    ord approve <request> --version <id>         # run exactly that
+
+`ord mount` keeps an agent from mistakes, not from your files. For an agent that reads texts from
+outside, use the container in `deploy/agent/` of the Ordinatio repository.
 
 Let the dreamer read across everything once, with Claude Code or another program:
 

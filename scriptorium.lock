@@ -5,7 +5,7 @@ name = "base"
 repo = "packs/scriptorium-base"
 tag = "v0.1.0"
 commit = "directory"
-digest = "9617a2a5ae4e390ac16249ac958b041fd0c1fdc184cbd74b7d2d84d9ffeee9e8"
+digest = "90f6c61939daf86e3fb2a944d0bcf14e32edd8dfd3dfd5ad8838c54fd5eb9a31"
 
 [[pack]]
 name = "ordinatio"
