@@ -17,6 +17,8 @@ proposal_globs = ["inbox/proposals/**", "dreams/**"]
 # Agents do what these say, so a person answers for every change. Coding agents also follow
 # CLAUDE.md and AGENTS.md, in any folder.
 attest_globs = ["rules/**", "skills/**", "**/CLAUDE*.md", "**/AGENTS*.md", "**/GEMINI*.md"]
+# Where agents ask for what only a person may do. See `ord approve`.
+requests_path = "inbox/proposals/requests"
 max_waiting_proposals = 20
 pack_updates_path = "inbox/proposals/pack-updates"
 schema_migrations_path = "inbox/proposals/schema-migrations"

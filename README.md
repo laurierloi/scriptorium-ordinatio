@@ -36,6 +36,15 @@ Give an agent its folder:
     ord mount ord-work /tmp/work --as agent:worker
     ord mount ord-review /tmp/review --as agent:reviewer
 
+An agent asks for what it may not do itself, such as putting a rule in force, and you decide:
+
+    ord request "<why>" -- promote <proposal> --to canonical --type rule --path rules/<name>.md
+    ord approve                                  # for you: what waits, and how to say yes or no
+
+One agent can go through the requests with you in a chat and approve after your yes, with the skill in `deploy/helper/`
+of the Ordinatio repository. It then has your rights, so read
+[what that means](https://github.com/laurierloi/ordinatio/blob/main/docs/decisions.md#work-of-agents) first.
+
 `ord mount` keeps an agent from mistakes, not from your files. For an agent that reads texts from
 outside, use the container in `deploy/agent/` of the Ordinatio repository.
 

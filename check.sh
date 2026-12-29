@@ -68,6 +68,18 @@ if (cd "$t/worker" && "$ord" "${accept[@]}" --version "$v") >/dev/null 2>&1; the
 "$ord" "${accept[@]}" --version "$v" > "$t/out" 2>&1 || bad "the rule cannot be accepted: $(cat "$t/out")"
 "$ord" sync >/dev/null
 [ -f "$t/s/files/team/rules/idea.md" ] || bad "the accepted rule is missing: $(cat "$t/out")"
+# An agent can ask for it instead, and the person approves exactly what was shown.
+idea=$(sed -n 's/^uri: //p' "$t/reviewer/inbox/proposals/idea-of-reviewer.md")
+(cd "$t/reviewer" && "$ord" request "Everyone needs this" -- promote "$idea" --to canonical --type rule --path rules/asked.md) > "$t/out" 2>&1 \
+  || bad "the reviewer cannot ask: $(cat "$t/out")"
+r=$(grep -oE 'ord approve scr://[^ ]+' "$t/out" | cut -d' ' -f3); [ -n "$r" ] || bad "no request is named: $(cat "$t/out")"
+"$ord" approve "$r" --cloud > "$t/out" 2>&1 || bad "the request cannot be read: $(cat "$t/out")"
+v=$(grep -oE "ord approve $r --version [^ ]+" "$t/out" | cut -d' ' -f5); [ -n "$v" ] || bad "the request names no version: $(cat "$t/out")"
+if (cd "$t/reviewer" && "$ord" approve "$r" --version "$v") >/dev/null 2>&1; then bad "the reviewer approved its own request"; fi
+"$ord" approve "$r" --cloud --version "$v" --note "They wrote: yes" > "$t/out" 2>&1 || bad "the request cannot be approved: $(cat "$t/out")"
+[ -f "$t/s/files/team/rules/asked.md" ] || bad "the approved rule is missing: $(cat "$t/out")"
+(cd "$t/reviewer" && "$ord" log "$r") > "$t/out" 2>&1 || bad "the reviewer cannot see the decision: $(cat "$t/out")"
+grep -q "They wrote: yes" "$t/out" || bad "the decision has no note: $(cat "$t/out")"
 if grep -rq "was here" "$t/s/files/team/rules" "$t/s/files/team/skills"; then bad "an edit of a rule or skill got through"; fi
 if [ -e "$t/s/files/team/.claude" ]; then bad "the link to the skills was stored"; fi
 # The agents run in the cloud, so whatever has to stay local never reaches them.
