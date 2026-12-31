@@ -39,6 +39,7 @@ Give an agent its folder:
 An agent asks for what it may not do itself, such as putting a rule in force, and you decide:
 
     ord request "<why>" -- promote <proposal> --to canonical --type rule --path rules/<name>.md
+    ord request "<why>" -- restore <document>     # or share, unshare
     ord approve                                  # for you: what waits, and how to say yes or no
 
 One agent can go through the requests with you in a chat and approve after your yes, with the skill in `deploy/helper/`
